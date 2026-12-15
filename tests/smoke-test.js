@@ -1408,7 +1408,7 @@ const startScreenCode = fs.readFileSync(path.join(__dirname, '..', 'js/screens/s
 const responsiveCss = fs.readFileSync(path.join(__dirname, '..', 'css/responsive.css'), 'utf8');
 assert(!startScreenCode.includes('Página em branco pronta'), 'Escolher ponto de partida não abre toast');
 assert(!appJsCode.includes('Modelo alterado para'), 'Trocar modelo não abre toast');
-assert(responsiveCss.includes('bottom: max(5.25rem'), 'Toast mobile fica acima da barra fixa');
+assert(responsiveCss.includes('top: 4.25rem'), 'Toast mobile fica no topo, sem cobrir a barra nem o PDF');
 
 // --- Limite real de páginas no PDF ---
 console.log('\nPDF - limite real de páginas:');
