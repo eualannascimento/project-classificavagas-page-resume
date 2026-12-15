@@ -225,10 +225,11 @@
   }
 
   .toast {
-    bottom: max(5.25rem, calc(4.5rem + env(safe-area-inset-bottom)));
+    top: 4.25rem;
+    bottom: auto;
     left: 0.75rem;
     right: 0.75rem;
-    transform: translateY(100px);
+    transform: translateY(-12px);
     width: auto;
   }
 

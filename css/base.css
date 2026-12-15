@@ -589,6 +589,54 @@ textarea.cv-input { min-height: 104px; resize: vertical; line-height: 1.5; }
   #screen-start .cv-aside,
   #screen-wizard .cv-aside { display: none; }
   .start-mobile-actions { display: flex; }
+
+  /* No celular a previa do wizard fica no topo, visivel enquanto se digita.
+     A folha inteira continua na gaveta do botao Ampliar. */
+  #screen-wizard .studio-split {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  #screen-wizard .cv-aside {
+    display: block;
+    flex: 0 0 auto;
+    order: -1;
+    position: relative;
+    top: auto;
+    height: 180px;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    background: var(--color-bg);
+  }
+
+  #screen-wizard .cv-aside .aside-header-row,
+  #screen-wizard .cv-aside .aside-bottom-panel {
+    display: none;
+  }
+
+  #screen-wizard .preview-stage {
+    height: 180px;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  #screen-wizard .preview-a4-wrap {
+    width: 210mm;
+    max-width: none;
+    height: auto;
+    overflow: visible;
+  }
+
+  #screen-wizard .studio-pane-form {
+    flex: 1;
+    min-height: 0;
+  }
 }
 
 @media (max-width: 680px) {

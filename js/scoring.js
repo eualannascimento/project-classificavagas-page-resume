@@ -6,10 +6,10 @@ const EuGeroScoring = (function () {
   const SCORE_VALUES = { fraco: 0, bom: 1, otimo: 2 };
 
   const CRITERIA_LEGEND = [
-    'Fraco: vazio, invalido ou sem evidencia de impacto.',
-    'Bom: preenchido com clareza; pode incluir verbo de acao ou dado numerico.',
-    'Otimo: conciso, com verbo de acao e resultado mensuravel na faixa ideal.',
-    'Textos curtos e objetivos nao sao penalizados se forem claros e com impacto.',
+    'Fraco: vazio, inválido ou sem evidência de impacto.',
+    'Bom: preenchido com clareza; pode incluir verbo de ação ou dado numérico.',
+    'Ótimo: conciso, com verbo de ação e resultado mensurável na faixa ideal.',
+    'Textos curtos e objetivos não são penalizados se forem claros e com impacto.',
     'Textos muito longos reduzem a nota (meta: caber em 1 pagina A4).'
   ];
 
