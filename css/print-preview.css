@@ -549,9 +549,10 @@
 /* Toast */
 .toast {
   position: fixed;
-  bottom: 1.5rem;
+  top: 4.5rem;
+  bottom: auto;
   left: 50%;
-  transform: translateX(-50%) translateY(100px);
+  transform: translateX(-50%) translateY(-12px);
   background: #1a1a2e;
   color: white;
   padding: 0.75rem 1.25rem;

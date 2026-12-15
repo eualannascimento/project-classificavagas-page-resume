@@ -12,19 +12,19 @@ const EuGeroValidation = (function () {
 
   function validateEmail(value) {
     if (isEmpty(value)) return { ok: false, message: 'Informe um e-mail.' };
-    if (!EMAIL_RE.test(String(value).trim())) return { ok: false, message: 'Formato de e-mail invalido.' };
+    if (!EMAIL_RE.test(String(value).trim())) return { ok: false, message: 'Formato de e-mail inválido.' };
     return { ok: true, message: '' };
   }
 
   function validateUrl(value) {
     if (isEmpty(value)) return { ok: true, message: '', value: '' };
     const normalized = EuGeroUtils.safeUrl(value);
-    if (!normalized) return { ok: false, message: 'URL invalida.', value: '' };
+    if (!normalized) return { ok: false, message: 'URL inválida.', value: '' };
     return { ok: true, message: '', value: normalized };
   }
 
   function validateRequired(value, label) {
-    if (isEmpty(value)) return { ok: false, message: `${label} e obrigatorio.` };
+    if (isEmpty(value)) return { ok: false, message: `${label} é obrigatório.` };
     return { ok: true, message: '' };
   }
 
@@ -39,7 +39,7 @@ const EuGeroValidation = (function () {
     if (field.type === 'url') return validateUrl(value);
 
     if (field.minLength && String(value).trim().length < field.minLength) {
-      return { ok: false, message: `Minimo de ${field.minLength} caracteres.` };
+      return { ok: false, message: `Mínimo de ${field.minLength} caracteres.` };
     }
 
     return { ok: true, message: '' };

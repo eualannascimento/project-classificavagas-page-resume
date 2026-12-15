@@ -591,6 +591,21 @@
     document.querySelectorAll('.preview-a4-wrap > .preview-content').forEach((preview) => {
       const wrap = preview.parentElement;
       const stage = wrap.closest('.preview-stage');
+      const wizardStrip = !isDesktopStudio && wrap.closest('#screen-wizard');
+      if (wizardStrip && stage && stage.clientWidth > 40) {
+        const availW = Math.max(160, stage.clientWidth - 8);
+        const scale = Math.min(1, availW / A4_BASE_WIDTH);
+        preview.style.width = '210mm';
+        preview.style.transform = 'none';
+        wrap.style.width = '210mm';
+        wrap.style.maxWidth = 'none';
+        wrap.style.transform = `scale(${scale})`;
+        wrap.style.transformOrigin = 'top center';
+        return;
+      }
+      wrap.style.transform = '';
+      wrap.style.transformOrigin = '';
+      wrap.style.maxWidth = '';
       if (isDesktopStudio && stage && stage.clientHeight > 60 && stage.clientWidth > 60) {
         const twoPages = wrap.classList.contains('preview-a4-wrap-two-pages');
         stage.classList.toggle('preview-stage-scrollable', twoPages);
