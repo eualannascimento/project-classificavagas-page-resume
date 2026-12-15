@@ -14,7 +14,7 @@ Profissionais em busca de emprego precisam criar currículos atualizados e perfi
 
 ## Solution
 
-Plataforma web estática, 100% gratuita, sem servidor e sem IA embutida, hospedada no GitHub Pages. O usuário preenche um wizard passo a passo com todos os campos do perfil LinkedIn, recebe orientações inline em cada campo, visualiza o currículo em tempo real e exporta em PDF, Word e TXT. Ao final, recebe um guia com os textos prontos para atualizar o LinkedIn campo a campo. A plataforma também oferece prompts prontos para copiar e colar em qualquer IA externa, permitindo que o usuário use ferramentas como ChatGPT ou Claude como apoio sem nenhuma integração de API.
+Plataforma web estática, 100% gratuita, sem servidor e sem IA embutida, hospedada no GitHub Pages. O usuário preenche um wizard passo a passo, recebe orientações inline em cada campo, visualiza o currículo em tempo real e exporta em PDF. Ao final, recebe um guia com os textos prontos para atualizar o LinkedIn campo a campo. A plataforma também oferece prompts prontos para copiar e colar em qualquer IA externa, permitindo que o usuário use ferramentas como ChatGPT ou Claude como apoio sem nenhuma integração de API. O backup entre aparelhos é o arquivo JSON. Word, TXT e QR Code ficaram fora.
 
 ---
 
@@ -28,25 +28,22 @@ Plataforma web estática, 100% gratuita, sem servidor e sem IA embutida, hospeda
 6. Como candidato, quero receber uma avaliação (Fraco / Bom / Ótimo) em tempo real por campo, para saber quais textos precisam de melhoria antes de exportar.
 7. Como candidato, quero ver um resumo consolidado da minha pontuação geral antes de exportar, para ter uma visão clara da qualidade do currículo como um todo.
 8. Como candidato, quero exportar meu currículo em PDF, para enviar a recrutadores no formato mais aceito.
-9. Como candidato, quero que o PDF gerado inclua um QR Code apontando para o meu LinkedIn, para facilitar o acesso rápido ao meu perfil.
-10. Como candidato, quero exportar em Word (.docx), para situações em que o recrutador precisa editar o arquivo.
-11. Como candidato, quero exportar em TXT, para colar em sistemas ATS e formulários online de vagas.
-12. Como candidato, quero exportar meus dados como JSON e reimportá-los depois, para continuar editando o currículo em sessões futuras sem precisar preencher tudo de novo.
-13. Como candidato, quero preencher todos os campos que existem no LinkedIn (Resumo, Experiências, Formação, Habilidades, Idiomas, Certificados, Projetos, Voluntariado, Publicações, Prêmios, Organizações, Cursos), para poder usar a plataforma como fonte única de verdade do meu perfil profissional.
-14. Como candidato, quero receber um guia passo a passo com os textos prontos para colar em cada campo do LinkedIn, para atualizar meu perfil sem precisar reescrever nada.
-15. Como candidato, quero copiar um prompt geral para colar em uma IA externa (ChatGPT, Claude etc.) que já contém todas as instruções de preenchimento, para receber sugestões de texto para o currículo inteiro de uma vez.
-16. Como candidato, quero copiar um prompt específico por seção do wizard, para pedir ajuda à IA somente no campo em que estou travado.
-17. Como candidato, quero escolher se o prompt de IA incluirá ou não os dados que já preenchi (via checkbox), para controlar o que compartilho com ferramentas externas.
-18. Como candidato, quero copiar um prompt de tradução para inglês, para gerar uma versão do currículo em inglês com apoio de IA externa sem custo adicional.
-19. Como candidato, quero usar a plataforma sem criar conta, sem fornecer e-mail e sem pagar nada, para ter privacidade e zero atrito de entrada.
-20. Como candidato, quero que a plataforma funcione completamente no navegador sem depender de servidor, para ter garantia de que meus dados nunca saem do meu dispositivo.
+9. Como candidato, quero exportar meus dados como JSON e reimportá-los depois, para continuar editando o currículo em sessões futuras sem precisar preencher tudo de novo.
+10. Como candidato, quero preencher todos os campos que existem no LinkedIn (Resumo, Experiências, Formação, Habilidades, Idiomas, Certificados, Projetos, Voluntariado, Publicações, Prêmios, Organizações, Cursos), para poder usar a plataforma como fonte única de verdade do meu perfil profissional.
+11. Como candidato, quero receber um guia passo a passo com os textos prontos para colar em cada campo do LinkedIn, para atualizar meu perfil sem precisar reescrever nada.
+12. Como candidato, quero copiar um prompt geral para colar em uma IA externa (ChatGPT, Claude etc.) que já contém todas as instruções de preenchimento, para receber sugestões de texto para o currículo inteiro de uma vez.
+13. Como candidato, quero copiar um prompt específico por seção do wizard, para pedir ajuda à IA somente no campo em que estou travado.
+14. Como candidato, quero escolher se o prompt de IA incluirá ou não os dados que já preenchi (via checkbox), para controlar o que compartilho com ferramentas externas.
+15. Como candidato, quero copiar um prompt de tradução para inglês, para gerar uma versão do currículo em inglês com apoio de IA externa sem custo adicional.
+16. Como candidato, quero usar a plataforma sem criar conta, sem fornecer e-mail e sem pagar nada, para ter privacidade e zero atrito de entrada.
+17. Como candidato, quero que a plataforma funcione completamente no navegador sem depender de servidor, para ter garantia de que meus dados nunca saem do meu dispositivo.
 
 ---
 
 ## Implementation Decisions
 
 - **Stack:** HTML, CSS e JavaScript puro — sem frameworks, sem bundler, sem dependências de build. Arquivos servidos diretamente pelo GitHub Pages.
-- **Bibliotecas via CDN:** jsPDF (geração de PDF), docx.js (geração de Word .docx), QRCode.js (geração do QR Code embutido no PDF).
+- **Biblioteca de PDF:** jsPDF, vendorizada no repositório. Não há exportação Word, TXT nem QR Code.
 - **Import de PDF do LinkedIn:** fora do MVP — ficará para v2 com PDF.js via CDN.
 - **Wizard:** navegação linear por seções, com botões Anterior / Próximo. Cada seção é um bloco de campos com label, input/textarea e tooltip/dica de boas práticas inline.
 - **Preview ao vivo:** div à direita da tela que replica o template selecionado e é atualizada via eventos de input, sem re-render completo.
@@ -57,16 +54,15 @@ Plataforma web estática, 100% gratuita, sem servidor e sem IA embutida, hospeda
 - **Export JSON:** `JSON.stringify` do objeto de dados do formulário → download via Blob URL. Import: `<input type="file">` lê o JSON e popula os campos.
 - **Guia LinkedIn:** tela final após revisão, organizada por campo do LinkedIn, com caixas de texto somente-leitura e botão "Copiar" individual por campo.
 - **Prompts de IA:** dois modos — geral (monta um prompt com todos os campos e instruções) e por seção (prompt contextual para aquela etapa). Checkbox "Incluir meus dados no prompt" injeta os valores preenchidos no prompt gerado. Prompt de tradução é um preset separado.
-- **QR Code no PDF:** gerado a partir da URL do LinkedIn informada pelo usuário no campo Dados Pessoais, inserido no rodapé do PDF via jsPDF.
 - **Persistência de sessão:** `localStorage` salva o estado do formulário automaticamente a cada input, recuperando ao reabrir a página. Export/import JSON é o mecanismo de backup entre dispositivos.
-- **Responsividade:** layout de duas colunas (wizard + preview) em desktop; preview colapsável em mobile.
+- **Responsividade:** layout de duas colunas (wizard + preview) em desktop. No celular, a prévia do wizard fica visível no topo enquanto a pessoa digita, e a folha inteira abre na gaveta.
 - **Idioma da interface:** Português do Brasil. Tradução de conteúdo via prompt de IA externo — sem i18n nativo no MVP.
 
 ---
 
 ## Testing Decisions
 
-- **O que testar:** comportamento externo e observável — pontuação correta por campo dado um input específico, geração de prompt com e sem dados, lógica de export JSON (serialização e desserialização), presença do QR Code no PDF gerado, troca de template sem perda de dados.
+- **O que testar:** comportamento externo e observável — pontuação correta por campo dado um input específico, geração de prompt com e sem dados, lógica de export JSON (serialização e desserialização), geração do PDF, troca de template sem perda de dados.
 - **O que não testar:** detalhes de implementação como estrutura interna do DOM, nomes de variáveis JS ou ordem de execução de funções.
 - **Módulos a testar:**
   - Função de pontuação por campo (critérios: tamanho, verbos de ação, obrigatoriedade)
@@ -86,8 +82,9 @@ Plataforma web estática, 100% gratuita, sem servidor e sem IA embutida, hospeda
 - Autenticação, contas de usuário ou armazenamento em nuvem
 - Monetização (plataforma gratuita sem anúncios no MVP)
 - Geração de carta de apresentação
+- Exportação em Word (.docx), TXT e QR Code no PDF
 - Exportação em ZIP com todos os formatos juntos
-- Compatibilidade com sistemas ATS além do export TXT simples
+- Compatibilidade com sistemas ATS além do texto selecionável do PDF
 
 ---
 
