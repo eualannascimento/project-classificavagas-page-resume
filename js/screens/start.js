@@ -74,9 +74,19 @@ const EuGeroStartScreen = (function () {
     grid.querySelector('#btn-import-characters')?.addEventListener('click', () => ctx.els.fileImport?.click());
   }
 
+  // Um personagem ainda nao editado pode ser trocado sem perda.
+  function wouldLoseUserContent() {
+    return [EuGeroStorage.loadDraft(), ctx.getState()].some((data) => (
+      EuGeroStorage.hasContent(data)
+      && !EuGeroCharacters.CHARACTERS.some((c) => c.state && EuGeroStorage.hasSameContent(data, c.state))
+    ));
+  }
+
   function pickCharacter(id) {
     const character = EuGeroCharacters.getById(id);
     if (!character) return;
+    if (wouldLoseUserContent()
+      && !window.confirm('Esta escolha substituirá o rascunho salvo neste navegador. Arquivos JSON já baixados não serão afetados. Deseja continuar?')) return;
     if (character.state) {
       // Cópia profunda para não mutar o módulo de personagens.
       ctx.replaceState(EuGeroStorage.mergeWithDefaults(JSON.parse(JSON.stringify(character.state))));

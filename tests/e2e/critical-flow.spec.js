@@ -177,3 +177,34 @@ test.describe('jornada crítica do currículo', () => {
     expect(pdf.suggestedFilename()).toBe('CV_Ana-Teste_Analista-de-Dados.pdf');
   });
 });
+
+test('escolher personagem pede confirmação antes de substituir o rascunho', async ({ page }) => {
+  await page.goto(`${baseUrl}/index.html`);
+  await page.evaluate((key) => localStorage.setItem(key, JSON.stringify({ personal: { fullName: 'Ana Teste' } })), draftKey);
+  await page.reload();
+  const savedName = () => page.evaluate((key) => JSON.parse(localStorage.getItem(key)).personal.fullName, draftKey);
+  const sherlock = page.locator('.character-card[data-character="sherlock"]');
+  const messages = [];
+  let accept = false;
+  page.on('dialog', (dialog) => {
+    messages.push(dialog.message());
+    return accept ? dialog.accept() : dialog.dismiss();
+  });
+
+  await sherlock.click();
+  expect(messages).toHaveLength(1);
+  expect(await savedName()).toBe('Ana Teste');
+  await expect(sherlock).toBeVisible();
+
+  accept = true;
+  await sherlock.click();
+  await expect(page.locator('#screen-start')).toBeVisible();
+  expect(messages).toHaveLength(2);
+  expect(await savedName()).not.toBe('Ana Teste');
+
+  await page.goto(`${baseUrl}/index.html`);
+  await page.reload();
+  await page.locator('.character-card[data-character]:not([data-character="sherlock"])').first().click();
+  await expect(page.locator('#screen-start')).toBeVisible();
+  expect(messages).toHaveLength(2);
+});
