@@ -126,7 +126,7 @@ const EuGeroPdfExport = (function () {
       type: 'item', title: c.name, sub: `${c.issuer || ''}${(c.year || c.date) ? ` · ${c.year || c.date}` : ''}`, period: '', desc: ''
     }));
     listSection('projects', 'Projetos', state.projects, ['name'], (p2) => ({
-      type: 'item', title: p2.name, sub: '', period: '', desc: p2.description || ''
+      type: 'item', title: p2.name, sub: '', url: EuGeroUtils.safeUrl(p2.url), period: '', desc: p2.description || ''
     }));
     listSection('volunteering', 'Voluntariado', state.volunteering, ['organization'], (v) => ({
       type: 'item', title: `${v.role || 'Função'} · ${v.organization}`, sub: '', period: formatPeriod(v.startDate, v.endDate, v.endCurrent), desc: ''
@@ -143,6 +143,9 @@ const EuGeroPdfExport = (function () {
     listSection('courses', 'Cursos', state.courses, ['name'], (c) => ({
       type: 'item', title: c.name, sub: c.institution || '', period: '', desc: ''
     }));
+
+    const position = new Map(enabled.map((s, index) => [s.id, index]));
+    sections.sort((a, b) => position.get(a.id) - position.get(b.id));
 
     return { personal: p, sections };
   }
@@ -393,6 +396,15 @@ const EuGeroPdfExport = (function () {
           ensureSpace(doc, cursor, subM.boxH, onNewPage);
           doc.text(subLine, x, cursor.y + subM.baselineOffset);
           cursor.y += subM.boxH;
+        });
+      }
+      if (block.url) {
+        setFont(doc, 'Barlow', 'normal', density.fontPt, hasFonts);
+        const linkM = lineMetrics(density.fontPt, 1.22);
+        wrapUrlLines(doc, EuGeroUtils.formatUrlDisplay(block.url), width).forEach((linkLine) => {
+          ensureSpace(doc, cursor, linkM.boxH, onNewPage);
+          drawLinkWithUnderline(doc, linkLine, x, cursor.y + linkM.baselineOffset, block.url, palette.accent700, false);
+          cursor.y += linkM.boxH;
         });
       }
       if (block.desc) {

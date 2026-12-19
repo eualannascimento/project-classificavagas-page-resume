@@ -1715,6 +1715,35 @@ console.log('\nPDF - link do LinkedIn clicavel no cabecalho:');
   assert(onNewPageChamado, 'drawSectionHeading repassa onNewPage para ensureSpace e ele e chamado ao quebrar pagina');
 }
 
+console.log('\nPDF e previa - ordem das secoes e link do projeto:');
+
+{
+  const state = EuGeroStorage.mergeWithDefaults({
+    enabledSections: ['personal', 'projects', 'education', 'summary'],
+    summary: 'Resumo de teste',
+    education: [{ degree: 'Curso', institution: 'Escola' }],
+    projects: [{ name: 'Portal', url: 'https://exemplo.com/portal', description: 'Descricao' }]
+  });
+  const data = EuGeroPdfExport.buildSectionsData(state);
+  assert(data.sections.map((s) => s.id).join() === 'projects,education,summary', 'PDF segue a ordem escolhida das secoes');
+
+  const { doc, calls } = createFakeDoc();
+  data.state = state;
+  EuGeroPdfExport.LAYOUTS.left(doc, data, EuGeroPdfExport.accentPalette('#334155'), 16, { fontPt: 10.5, lineHeightMult: 1.3 }, false);
+  assert(calls.some((c) => c.method === 'textWithLink' && c.args[3]?.url === 'https://exemplo.com/portal'), 'PDF desenha o link do projeto clicavel');
+  assert(EuGeroPreview.render(state, 'classic', undefined, 'export').includes('href="https://exemplo.com/portal"'), 'Previa mostra o link do projeto');
+
+  state.projects[0].url = 'javascript:alert(1)';
+  assert(!EuGeroPreview.render(state, 'classic', undefined, 'export').includes('javascript:'), 'Previa descarta link de projeto invalido');
+  assert(!EuGeroPdfExport.buildSectionsData(state).sections[0].blocks[0].url, 'PDF descarta link de projeto invalido');
+}
+
+{
+  const draft = { personal: { fullName: 'Ana' }, template: 'classic' };
+  assert(EuGeroStorage.hasSameContent(draft, { ...draft, template: 'minimal', currentStep: 3 }), 'Trocar so o modelo nao conta como conteudo editado');
+  assert(!EuGeroStorage.hasSameContent(draft, { personal: { fullName: 'Bia' } }), 'Nome diferente conta como conteudo editado');
+}
+
 // --- Task 7: fundo da sidebar redesenhado em varias paginas ---
 console.log('\nPDF - fundo da sidebar em varias paginas:');
 
