@@ -99,6 +99,17 @@ const EuGeroStorage = (function () {
     }
   }
 
+  /** Compara so o conteudo do curriculo, sem modelo, margem ou etapa atual. */
+  function hasSameContent(first, second) {
+    const contentOf = (data) => {
+      const merged = mergeWithDefaults(data);
+      // `skills` fica fora: o app a recalcula de `skillsText` ao salvar.
+      const keys = ['personal', 'summary', 'skillsText', ...LIST_KEYS.filter((key) => key !== 'skills')];
+      return JSON.stringify(keys.map((key) => merged[key]));
+    };
+    return contentOf(first) === contentOf(second);
+  }
+
   function hasDraft() {
     return hasContent(loadDraft());
   }
@@ -296,6 +307,7 @@ const EuGeroStorage = (function () {
     loadDraft,
     hasContent,
     hasDraft,
+    hasSameContent,
     mergeWithDefaults,
     validateImportData,
     serialize,

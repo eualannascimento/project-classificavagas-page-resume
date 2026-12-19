@@ -6,7 +6,7 @@ const EuGeroPreview = (function () {
 
   const { escapeHtml, escapeAttr, safeUrl, formatUrlDisplay } = EuGeroUtils;
 
-  function renderLinkedinLink(url) {
+  function renderUrlLink(url) {
     const href = safeUrl(url);
     // Sem esquema http(s) valido o valor vira texto puro: melhor mostrar o que
     // a pessoa digitou do que entregar um link executavel.
@@ -19,7 +19,7 @@ const EuGeroPreview = (function () {
 
   function buildContactParts(personal) {
     const parts = [personal.email, personal.phone, personal.location].filter(Boolean).map(escapeHtml);
-    if (personal.linkedinUrl) parts.push(renderLinkedinLink(personal.linkedinUrl));
+    if (personal.linkedinUrl) parts.push(renderUrlLink(personal.linkedinUrl));
     return parts;
   }
 
@@ -135,7 +135,7 @@ const EuGeroPreview = (function () {
         <article class="cv-item"><strong>${escapeHtml(c.name)}</strong><div class="cv-item-sub">${escapeHtml(c.issuer || '')}${(c.year || c.date) ? ` · ${escapeHtml(c.year || fmtDate(c.date))}` : ''}</div></article>
       `, showSkeleton),
       projects: renderGenericList('Projetos', state.projects, ['name'], p => `
-        <article class="cv-item"><strong>${escapeHtml(p.name)}</strong>${p.description ? `<p class="cv-desc">${escapeHtml(p.description).replace(/\n/g, '<br>')}</p>` : ''}</article>
+        <article class="cv-item"><strong>${escapeHtml(p.name)}</strong>${safeUrl(p.url) ? `<div class="cv-item-sub">${renderUrlLink(p.url)}</div>` : ''}${p.description ? `<p class="cv-desc">${escapeHtml(p.description).replace(/\n/g, '<br>')}</p>` : ''}</article>
       `, showSkeleton),
       volunteering: renderGenericList('Voluntariado', state.volunteering, ['organization'], v => `
         <article class="cv-item">
@@ -185,7 +185,7 @@ const EuGeroPreview = (function () {
           <div class="cv-sidebar-section">
             <h3>Contato</h3>
             ${contactLines.map(c => `<p>${escapeHtml(c)}</p>`).join('')}
-            ${personal.linkedinUrl ? `<p class="cv-link">${renderLinkedinLink(personal.linkedinUrl)}</p>` : ''}
+            ${personal.linkedinUrl ? `<p class="cv-link">${renderUrlLink(personal.linkedinUrl)}</p>` : ''}
           </div>
           ${showSkillsBlock ? `
             <div class="cv-sidebar-section">
@@ -292,7 +292,7 @@ const EuGeroPreview = (function () {
           <div class="cv-editorial-meta">
             <p>${escapeHtml(personal.email) || 'e-mail'}</p>
             <p>${phoneLoc || 'telefone · cidade'}</p>
-            ${personal.linkedinUrl ? `<p>${renderLinkedinLink(personal.linkedinUrl)}</p>` : ''}
+            ${personal.linkedinUrl ? `<p>${renderUrlLink(personal.linkedinUrl)}</p>` : ''}
           </div>
         </header>
         <div class="cv-editorial-rule" aria-hidden="true"></div>
